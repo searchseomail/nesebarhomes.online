@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Недвижими имоти в България — Информационен наръчник за купувачи</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<link rel="alternate" hreflang="ru" href="https://palmcoastproperty.info" />
+<link rel="alternate" hreflang="en" href="https://sozopolrealty.info" />
+<link rel="alternate" hreflang="bg" href="https://nesebarhomes.online" />
+<link rel="alternate" hreflang="pl" href="https://warmseahomes.online" />
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing palette */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series & map tones */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --map-sea: #dfe8ec;
+      --map-neighbor: #ece9e0;
+      --map-border: #b8b2a4;
+      --tag-warm-bg: #f5e6c4;
+      --btn-secondary-border: #c8c4b8;
+
+      /* Fonts: Cyrillic-capable families first */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'IBM Plex Sans', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.05em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier bar & pill */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Typography */
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 65ch;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+      max-width: 34ch;
+    }
+    .section-standfirst {
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 66ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 65ch;
+    }
+
+    /* Section Navigation strip */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Figure cards & KPI grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .figure-card-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Warm stone aside / methodology callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-box-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Editorial two-column layouts (asymmetric) */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout-even {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Buttons & Controls */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background: var(--surface-container);
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Chart wrapper */
+    .chart-wrap {
+      position: relative;
+      min-height: 360px;
+      height: 360px;
+      width: 100%;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      font-variant-numeric: tabular-nums;
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    tbody tr:hover td {
+      background: var(--background);
+    }
+    .td-city {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .td-region {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      display: block;
+      font-weight: 400;
+    }
+
+    /* Interactive Map */
+    .map-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .map-container {
+      width: 100%;
+      min-height: 390px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .legend-dot.urban { background: var(--data-1); }
+    .legend-dot.coast { background: var(--data-2); }
+    .legend-dot.mountain { background: var(--data-3); }
+
+    .region-detail-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .region-detail-title {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .region-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .region-metric-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .region-metric-box .rm-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .region-metric-box .rm-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+    .region-chips-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .region-chip-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .region-chip-btn:hover { background: var(--surface-container); }
+    .region-chip-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+
+    /* Step-by-step Legal Process */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .step-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container);
+    }
+    .step-btn.active {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 3px 0 0 var(--primary-container), 0 0 0 1.5px var(--primary);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .step-btn-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    /* Calculator form controls */
+    .calc-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-transform: uppercase;
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 128px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="number"], select {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+    }
+    select {
+      padding-right: 2rem;
+      cursor: pointer;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .calc-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--card-border);
+      font-size: 0.9375rem;
+    }
+    .calc-line:last-child {
+      border-bottom: none;
+    }
+    .calc-line-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--on-surface);
+    }
+    .calc-total-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Interactive Checklist */
+    .checklist-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .checklist-item:hover {
+      background: var(--surface-container);
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--positive);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checklist-item.checked .checklist-text {
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+    .progress-bar-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Practical tips numbered list */
+    .tip-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .tip-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .tip-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Collapsible details */
+    details.dossier-details {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.dossier-details summary {
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .split-layout, .split-layout-even, .dossier-footer {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .dual-input-row {
+        grid-template-columns: 1fr;
+      }
+      .region-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD / OPENING BRIEFING -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Информационен справочник</span>
+          <span class="dossier-meta">България · Недвижими имоти · Актуализация ноември 2026</span>
+        </div>
+        <span class="dossier-meta">Независим анализ за купувачи</span>
+      </div>
+
+      <h1 class="title">Наръчник за покупка на имот в България</h1>
+      <p class="standfirst">
+        Обективно ръководство за цените на жилищата по морето, в планината и в големите градове, правната процедура по сделката, данъците, режима за пребиваване и практическите правила за сигурна покупка.
+      </p>
+
+      <nav class="toc-nav" aria-label="Съдържание на наръчника">
+        <a class="toc-link" href="#prices"><span class="toc-num">01</span> Цени и пазар</a>
+        <a class="toc-link" href="#regions"><span class="toc-num">02</span> Региони и карта</a>
+        <a class="toc-link" href="#legal"><span class="toc-num">03</span> Правен процес и калкулатор</a>
+        <a class="toc-link" href="#residency"><span class="toc-num">04</span> Визи и пребиваване</a>
+        <a class="toc-link" href="#tips"><span class="toc-num">05</span> Практически съвети</a>
+      </nav>
+
+      <div class="kpi-grid">
+        <article class="figure-card">
+          <div class="figure-card-label">01 · Ценово ниво спрямо ЕС</div>
+          <p class="value">–10% до –15%</p>
+          <p class="figure-card-sub">България остава сред най-достъпните европейски пазари, особено спрямо Западна Европа.</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-card-label">02 · Разходи по сделката</div>
+          <p class="value">4% – 5%</p>
+          <p class="figure-card-sub">Типични държавни и нотариални такси върху цената (до 5–11% с адвокат и брокер).</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-card-label">03 · Годишен данък имот</div>
+          <p class="value">0,15% – 0,45%</p>
+          <p class="figure-card-sub">От данъчната оценка на имота — значително под средните нива в повечето държави в ЕС.</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-card-label">04 · Пазарен цикъл 2026</div>
+          <p class="value">Шенген и Евро</p>
+          <p class="figure-card-sub">След влизането в еврозоната фокусът се измества от летни вили към целогодишни жилища.</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: MARKET & HOUSING PRICES -->
+    <section id="prices" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Раздел 01</span>
+          <span class="dossier-meta">Пазарна динамика и цени по градове</span>
+        </div>
+        <span class="dossier-meta">Ориентири за 2026 г.</span>
+      </div>
+
+      <h2 class="section-heading">Цените на жилищата се нормализират, но ликвидните имоти остават търсени</h2>
+      <p class="section-standfirst">
+        След присъединяването на България към Шенген и еврозоната спекулативното търсене на вторични ваканционни апартаменти се охлади, отваряйки повече избор и възможност за договаряне.
+      </p>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            През 2026 г. пазарът на недвижими имоти в България се разделя ясно на два сегмента. В големите градове (София, Варна, Бургас, Пловдив) и в качествените целогодишни сгради цените остават устойчиви благодарение на вътрешното търсене и интереса към постоянно преместване. В същото време на вторичния курортен пазар броят на сделките намалява средно с около <strong>22% за страната</strong> и с близо <strong>40% в Слънчев бряг</strong> спрямо предходния пред-евро пик.
+          </p>
+          <p class="prose">
+            Според пазарните наблюдения от 2026 г. масовите запитвания от купувачи на вторичния пазар са концентрирани в диапазоните: до <strong>50 000 €</strong> за студио, около <strong>60 000–70 000 €</strong> за двустаен апартамент (1 спалня) и до <strong>100 000 €</strong> за тристаен (2 спални). Добре оценените и поддържани имоти продължават да намират купувач в рамките на <strong>2 до 4 месеца</strong>.
+          </p>
+
+          <div class="aside-box" style="margin-top: var(--space-lg);">
+            <p class="aside-box-title">
+              <span class="tag-chip">Важна особеност</span>
+              Как се изчислява квадратурата в България
+            </p>
+            <p class="prose-muted" style="margin: 0;">
+              За разлика от много други страни, обявената площ (<strong>обща / бруто площ</strong>) на апартаментите в България включва дебелината на външните стени и процент от общите части на сградата (стълбище, коридори, асансьор), както и терасите. Например студио с обща площ <strong>33,8 м²</strong> реално разполага с <strong>30,9 м²</strong> чиста жилищна площ, а апартамент от <strong>48 м²</strong> има около <strong>42 м²</strong> застроена площ. Преди сделка винаги проверявайте и двата показателя в кадастралната схема.
+            </p>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-card-label">Сравнение на стартовите цени (€)</div>
+          <div class="control-row" role="group" aria-label="Филтър по тип жилище на графиката">
+            <button type="button" class="pill-btn active" onclick="setChartCategory('studio', this)">Студиа</button>
+            <button type="button" class="pill-btn" onclick="setChartCategory('twoRoom', this)">Двустайни</button>
+            <button type="button" class="pill-btn" onclick="setChartCategory('threeRoom', this)">Тристайни</button>
+            <button type="button" class="pill-btn" onclick="setChartCategory('house', this)">Къщи</button>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="priceChart" aria-label="Графика на стартовите цени на имотите в България"></canvas>
+          </div>
+          <p class="prose-muted" style="margin: var(--space-sm) 0 0; font-size: 0.8125rem;">
+            Стойностите показват типични минимални/стартови нива „от“ за съответната категория. Източници: пазарни данни 2025–2026 г. (Realting, BolgarskiyDom).
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-xl);">
+        <div class="control-row" role="group" aria-label="Филтър на таблицата по тип локация">
+          <button type="button" class="pill-btn active" onclick="filterPriceTable('all', this)">Всички локации</button>
+          <button type="button" class="pill-btn" onclick="filterPriceTable('urban', this)">Големи градове</button>
+          <button type="button" class="pill-btn" onclick="filterPriceTable('coast', this)">Черноморие</button>
+          <button type="button" class="pill-btn" onclick="filterPriceTable('mountain', this)">Планина и СПА</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Град / Курорт</th>
+                <th>Средна цена / м²</th>
+                <th>Студио (от)</th>
+                <th>Двустаен / 1 спалня (от)</th>
+                <th>Тристаен / 2 спални (от)</th>
+                <th>Къщи и вили (от)</th>
+              </tr>
+            </thead>
+            <tbody id="price-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: REGIONAL GUIDE & INTERACTIVE VECTOR MAP -->
+    <section id="regions" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Раздел 02</span>
+          <span class="dossier-meta">Крайбрежни, планински и градски региони</span>
+        </div>
+        <span class="dossier-meta">Интерактивна карта</span>
+      </div>
+
+      <h2 class="section-heading">Море, планина или град: къде се купува според целта</h2>
+      <p class="section-standfirst">
+        Днес купувачите все по-рядко търсят просто „летен курорт“ — преобладава интересът към места с целогодишни магазини, клиники, транспорт и ниски режийни разходи.
+      </p>
+
+      <div class="split-layout-even">
+        <div class="map-card">
+          <div class="figure-card-label" style="margin-bottom: var(--space-sm);">География на основните имотни зони (изберете точка)</div>
+          <div id="bulgaria-map" class="map-container" aria-label="Векторна карта на имотните региони в България"></div>
+          <div class="region-chips-bar" id="region-chips-bar" aria-label="Бърз избор на регион">
+            <!-- Populated by JS -->
+          </div>
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot urban"></span> Големи градове</span>
+            <span class="legend-item"><span class="legend-dot coast"></span> Черноморие</span>
+            <span class="legend-item"><span class="legend-dot mountain"></span> Планина и СПА</span>
+          </div>
+        </div>
+
+        <article class="figure-card" id="region-detail-panel" aria-live="polite">
+          <!-- Populated by JS -->
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 03: LEGAL PROCESS, TAXES & COST CALCULATOR -->
+    <section id="legal" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Раздел 03</span>
+          <span class="dossier-meta">Правна процедура, документи и разходи</span>
+        </div>
+        <span class="dossier-meta">Етапи на сделката</span>
+      </div>
+
+      <h2 class="section-heading">Пет етапа на покупката и калкулатор на реалните разходи</h2>
+      <p class="section-standfirst">
+        Покупката на апартамент от чужденец изисква само валиден паспорт (или пълномощно при дистанционна сделка), но крие специфики при покупка на земя и ново строителство.
+      </p>
+
+      <!-- 5-Step Process -->
+      <div class="steps-grid" role="tablist" aria-label="Етапи при покупка на имот">
+        <button type="button" class="step-btn active" onclick="selectLegalStep(0, this)">
+          <span class="index-num">01</span>
+          <span class="step-btn-title">Резервация и депозит</span>
+        </button>
+        <button type="button" class="step-btn" onclick="selectLegalStep(1, this)">
+          <span class="index-num">02</span>
+          <span class="step-btn-title">Правна проверка</span>
+        </button>
+        <button type="button" class="step-btn" onclick="selectLegalStep(2, this)">
+          <span class="index-num">03</span>
+          <span class="step-btn-title">Предварителен договор</span>
+        </button>
+        <button type="button" class="step-btn" onclick="selectLegalStep(3, this)">
+          <span class="index-num">04</span>
+          <span class="step-btn-title">Нотариален акт</span>
+        </button>
+        <button type="button" class="step-btn" onclick="selectLegalStep(4, this)">
+          <span class="index-num">05</span>
+          <span class="step-btn-title">Вписване и данъци</span>
+        </button>
+      </div>
+
+      <article class="figure-card" id="legal-step-detail" style="margin-bottom: var(--space-xl);" aria-live="polite">
+        <!-- Populated by JS -->
+      </article>
+
+      <!-- Cost Calculator + Due Diligence Checklist -->
+      <div class="split-layout-even">
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+            <div class="dossier-left">
+              <span class="dossier-pill">Калкулатор</span>
+              <span class="dossier-meta">Ориентировъчни такси и годишна издръжка</span>
+            </div>
+          </div>
+
+          <div class="calc-form-grid">
+            <div class="field-group">
+              <label class="field-label" for="input-price">Цена на имота (EUR)</label>
+              <div class="dual-input-row">
+                <input type="range" id="slider-price" min="25000" max="400000" step="1000" value="75000" oninput="syncPriceFromSlider(this.value)">
+                <input type="number" id="input-price" min="15000" max="2000000" step="1000" value="75000" oninput="syncPriceFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="split-layout-even" style="gap: var(--space-md);">
+              <div class="field-group">
+                <label class="field-label" for="input-area">Обща площ (кв. м)</label>
+                <input type="number" id="input-area" min="20" max="500" step="1" value="60" oninput="updateCostCalculator()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="select-complex">Тип сграда / Поддръжка</label>
+                <select id="select-complex" onchange="updateCostCalculator()">
+                  <option value="city">Градска сграда (0 €/м² такса)</option>
+                  <option value="low">Комплекс с ниска такса (6 €/м²)</option>
+                  <option value="mid" selected>Стандартен комплекс (10 €/м²)</option>
+                  <option value="resort">Курортен комплекс (14 €/м²)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="select-buyer">Тип имот и статут на купувача</label>
+              <select id="select-buyer" onchange="updateCostCalculator()">
+                <option value="apt" selected>Апартамент (директно на физическо лице)</option>
+                <option value="house_eu">Къща със земя (гражданин на ЕС)</option>
+                <option value="house_noneu">Къща със земя (гражданин извън ЕС — чрез фирма ООД/ЕООД)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-total-box" id="calc-output">
+            <!-- Populated by JS -->
+          </div>
+          <p class="prose-muted" style="font-size: 0.8125rem; margin: var(--space-sm) 0 0;">
+            * Изчисленията са индикативни: местният данък при придобиване варира между 2,5% и 3,5% според общината (заложен е 3%); нотариалната такса е ~1,2%; годишният данък се изчислява върху данъчната оценка (обичайно 0,15%–0,45%), а не върху пазарната цена.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+            <div class="dossier-left">
+              <span class="dossier-pill">Чеклист</span>
+              <span class="dossier-meta">Задължителни проверки преди капаро</span>
+            </div>
+            <span class="dossier-meta" id="checklist-counter">0 / 6</span>
+          </div>
+
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="checklist-progress"></div>
+          </div>
+
+          <ul class="checklist-list" id="due-diligence-list">
+            <!-- Populated by JS -->
+          </ul>
+
+          <details class="dossier-details">
+            <summary>Акт 14, Акт 15 и Акт 16 при ново строителство</summary>
+            <p class="prose-muted" style="margin: var(--space-xs) 0 0; font-size: 0.9rem;">
+              <strong>Акт 14</strong> удостоверява завършен груб строеж; <strong>Акт 15</strong> потвърждава приемането на строително-монтажните работи; <strong>Акт 16</strong> е официалното разрешение за ползване и въвеждане в експлоатация. Типичната схема на поетапно плащане при строеж (пример за Бургас) е: 40% при договор, 30% при Акт 14, 20% при Акт 15 и 10% при Акт 16.
+            </p>
+          </details>
+
+          <details class="dossier-details">
+            <summary>Ипотека или разсрочено плащане за чужденци</summary>
+            <p class="prose-muted" style="margin: var(--space-xs) 0 0; font-size: 0.9rem;">
+              Българските банки отпускат ипотечни кредити предимно на български граждани и граждани на ЕС с доказуеми местни доходи. За купувачи извън ЕС банкова ипотека е трудно достъпна, но много строители предлагат директно <strong>разсрочено плащане</strong> за срок от 1 до 3 години (в отделни комплекси до 10 години).
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: RESIDENCY & VISA OPTIONS -->
+    <section id="residency" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Раздел 04</span>
+          <span class="dossier-meta">Пребиваване, визи и правни основания</span>
+        </div>
+        <span class="dossier-meta">Важно разграничение</span>
+      </div>
+
+      <h2 class="section-heading">Покупката на имот не дава автоматично право на пребиваване</h2>
+      <p class="section-standfirst">
+        Правото на собственост и имиграционният статут са отделни процедури: апартаментът осигурява необходимия адрес за виза, но за продължително пребиваване (ВНЖ) е нужно законово основание.
+      </p>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <div class="figure-card-label">01 · Краткосрочен престой</div>
+          <h3 class="tip-title" style="margin-bottom: var(--space-xs);">До 90 дни на всяко полугодие</h3>
+          <p class="prose-muted" style="margin: 0;">
+            Собствениците на имот извън ЕС могат да ползват жилището с многократна виза или безвизов режим (според гражданството си) в рамките на правилото 90 дни в период от 180 дни, при спазване на шенгенските изисквания.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-card-label">02 · ВНЖ за пенсионери</div>
+          <h3 class="tip-title" style="margin-bottom: var(--space-xs);">Осигурени пенсионери (Виза D)</h3>
+          <p class="prose-muted" style="margin: 0;">
+            Един от най-достъпните пътища за постоянно установяване: чуждестранни пенсионери с достатъчна пенсия и налично жилище (собствено или под наем) могат да получат разрешение за продължително пребиваване (ВНЖ) за 1 година с право на подновяване.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-card-label">03 · ВНЖ чрез инвестиция</div>
+          <h3 class="tip-title" style="margin-bottom: var(--space-xs);">Праг от 600 000 лв. (~306 775 €)</h3>
+          <p class="prose-muted" style="margin: 0;">
+            Законът за чужденците предвижда възможност за получаване на ВНЖ на база значителна пряка инвестиция в недвижим имот в България над установения законов праг, при спазване на банковите и нотариални изисквания.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-card-label">04 · Покупка на земя</div>
+          <h3 class="tip-title" style="margin-bottom: var(--space-xs);">Ограничение за не-граждани на ЕС</h3>
+          <p class="prose-muted" style="margin: 0;">
+            Физически лица без гражданство на ЕС нямат право да притежават земя на свое име. Покупката на апартамент не включва земя и е свободна, но за къща с двор или парцел е необходима регистрация на българско юридическо лице (ООД/ЕООД).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 05: PRACTICAL TIPS -->
+    <section id="tips" class="reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Раздел 05</span>
+          <span class="dossier-meta">Практически опит и скрити детайли</span>
+        </div>
+        <span class="dossier-meta">На терен</span>
+      </div>
+
+      <h2 class="section-heading">Практически уроци от собственици: сметки, поддръжка и комфорт</h2>
+      <p class="section-standfirst">
+        Дребните технически детайли в нотариалния акт и сградата често имат по-голямо значение за месечния бюджет, отколкото разликата в цената на квадратен метър.
+      </p>
+
+      <div class="card-grid">
+        <article class="tip-card">
+          <div class="tip-header">
+            <span class="index-num">01</span>
+            <h3 class="tip-title">Битов срещу промишлен ток</h3>
+          </div>
+          <p class="prose-muted" style="margin: 0;">
+            Уверете се, че имотът има <strong>отделна партида за електричество</strong> на <strong>битов тариф</strong>. Имотите със статут „ателие“ или сгради без Акт 16 често остават на по-скъпия промишлен ток. Проверете и дали водоснабдяването е от общинската мрежа или собствен сондаж.
+          </p>
+        </article>
+
+        <article class="tip-card">
+          <div class="tip-header">
+            <span class="index-num">02</span>
+            <h3 class="tip-title">Такса поддръжка срещу градски блок</h3>
+          </div>
+          <p class="prose-muted" style="margin: 0;">
+            Жилищата без такса поддръжка в градовете обичайно са с ~30% по-скъпи и изискват лично договаряне със съседите за ремонт, асансьор и ток на входа. Затворените комплекси струват 6–15 €/м² годишно (напр. ~270 €/год. за 45 м²), но осигуряват охрана, басейн и контрол при отсъствие.
+          </p>
+        </article>
+
+        <article class="tip-card">
+          <div class="tip-header">
+            <span class="index-num">03</span>
+            <h3 class="tip-title">Изложение и сезонни разходи</h3>
+          </div>
+          <p class="prose-muted" style="margin: 0;">
+            По крайбрежието южното и западното изложение помагат на слънцето да затопля апартамента през зимата, докато лятото изисква климатик (полезен трик при компактни жилища е дефлектор на климатика, за да не духа директно). В планинските райони (Банско, Велинград) зимите са значително по-студени.
+          </p>
+        </article>
+
+        <article class="tip-card">
+          <div class="tip-header">
+            <span class="index-num">04</span>
+            <h3 class="tip-title">Функционалност на малките площи</h3>
+          </div>
+          <p class="prose-muted" style="margin: 0;">
+            Мнозинството курортни апартаменти са компактни (35–60 м²). Собствениците, които живеят целогодишно в тях, печелят пространство чрез шкафове до тавана, легла с повдигащ механизъм за багаж, плъзгащи се плотове в кухнята и вградено осветление със сензор в банята.
+          </p>
+        </article>
+
+        <article class="tip-card">
+          <div class="tip-header">
+            <span class="index-num">05</span>
+            <h3 class="tip-title">Дистанционна сделка и ексклузивност</h3>
+          </div>
+          <p class="prose-muted" style="margin: 0;">
+            При покупка от разстояние работете с независим адвокат и проверявайте дали имотът не се предлага едновременно от десетки посредници с противоречиви цени. Не изпращайте капаро преди проверка на акта за собственост и удостоверението за липса на тежести.
+          </p>
+        </article>
+
+        <article class="tip-card">
+          <div class="tip-header">
+            <span class="index-num">06</span>
+            <h3 class="tip-title">Етап на ползване и отдаване под наем</h3>
+          </div>
+          <p class="prose-muted" style="margin: 0;">
+            За доход от краткосрочен наем на морето ключови фактори са разстоянието до плажа (желателно до 400 м), а в зимните курорти като Банско — близостта до ски лифта. За целогодишно живеене по-важни са близостта до супермаркети, автобусни спирки и медицински центрове.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="dossier-footer">
+      <div>
+        <strong>За този справочник</strong>
+        <p style="margin: var(--space-xs) 0 0;">
+          Настоящият документ е чисто информационен ресурс, предназначен да даде обективна ориентация за цените, законовата рамка и практическите аспекти на покупката на недвижим имот в България. Сайтът не извършва продажби, посредничество и не представлява правна или данъчна консултация.
+        </p>
+      </div>
+      <div>
+        <strong>Използвани източници на данни</strong>
+        <p style="margin: var(--space-xs) 0 0;">
+          Ценови индекси и пазарни обзори 2024–2026: Realting (регионална статистика за България), BolgarskiyDom (ценова матрица 2026 и процедури), Premier Realty Master (етапи и ЧЗВ за Бургас), Bulgarian Properties (селски и курортни имоти), както и практически наблюдения от собственици и местни агенции по Черноморието.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Read CSS custom properties so JS charts and maps strictly share :root palette
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // =========================================================================
+    // 1. HOUSING PRICES DATASET & CHART + TABLE
+    // =========================================================================
+    const PRICE_DATA = [
+      {
+        city: `София`,
+        regionLabel: `Столица · Градски имот`,
+        type: `urban`,
+        sqm: `1 200–3 300 €/м²`,
+        studio: 65000,
+        twoRoom: 85000,
+        threeRoom: 130000,
+        house: 100000,
+        note: `Апартаменти от ~65 000 €`
+      },
+      {
+        city: `Варна`,
+        regionLabel: `Северно Черноморие · Град`,
+        type: `urban`,
+        sqm: `до 3 327 €/м² (център)`,
+        studio: 70000,
+        twoRoom: 100000,
+        threeRoom: 200000,
+        house: 90000,
+        note: `От 50 000 € (крайни) / 70 000 €`
+      },
+      {
+        city: `Бургас`,
+        regionLabel: `Южно Черноморие · Град`,
+        type: `urban`,
+        sqm: `1 800–2 000 €/м²`,
+        studio: 60000,
+        twoRoom: 80000,
+        threeRoom: 100000,
+        house: 80000,
+        note: `Входни жилища от ~40 000–60 000 €`
+      },
+      {
+        city: `Пловдив`,
+        regionLabel: `Тракия · Културен център`,
+        type: `urban`,
+        sqm: `1 100–1 800 €/м²`,
+        studio: 55000,
+        twoRoom: 72000,
+        threeRoom: 98000,
+        house: 85000,
+        note: `Апартаменти от 55 000 €, къщи от 85 000 €`
+      },
+      {
+        city: `Созопол`,
+        regionLabel: `Южно Черноморие · Курорт`,
+        type: `coast`,
+        sqm: `1 300–2 200 €/м²`,
+        studio: 41000,
+        twoRoom: 67500,
+        threeRoom: 100500,
+        house: 300000,
+        note: `Студиа от 41 000 €, 2 спални от 100 500 €`
+      },
+      {
+        city: `Поморие`,
+        regionLabel: `Южно Черноморие · Балнеология`,
+        type: `coast`,
+        sqm: `1 100–1 850 €/м²`,
+        studio: 38000,
+        twoRoom: 47000,
+        threeRoom: 85000,
+        house: 200000,
+        note: `Студиа 38 000–55 000 €, 3-ст. от 85 000 €`
+      },
+      {
+        city: `Сарафово`,
+        regionLabel: `Бургас · Крайморски квартал`,
+        type: `coast`,
+        sqm: `1 200–1 800 €/м²`,
+        studio: 36000,
+        twoRoom: 46000,
+        threeRoom: 80000,
+        house: 220000,
+        note: `Студиа от 36 000 €, 3-стайни от 80 000 €`
+      },
+      {
+        city: `Несебър`,
+        regionLabel: `Южно Черноморие · Исторически`,
+        type: `coast`,
+        sqm: `1 000–1 800 €/м²`,
+        studio: 32000,
+        twoRoom: 45000,
+        threeRoom: 85000,
+        house: 190000,
+        note: `Студиа от 32 000 €, 2-стайни от 45 000 €`
+      },
+      {
+        city: `Свети Влас`,
+        regionLabel: `Южно Черноморие · Курорт`,
+        type: `coast`,
+        sqm: `1 100–1 900 €/м²`,
+        studio: 31000,
+        twoRoom: 51500,
+        threeRoom: 67500,
+        house: 200000,
+        note: `Студиа 31 000–55 000 €, вили от 200 000 €`
+      },
+      {
+        city: `Равда`,
+        regionLabel: `Южно Черноморие · Спокоен`,
+        type: `coast`,
+        sqm: `950–1 500 €/м²`,
+        studio: 30000,
+        twoRoom: 48000,
+        threeRoom: 68500,
+        house: 200000,
+        note: `Студиа 30 000–45 000 €, 2-ст. от 48 000 €`
+      },
+      {
+        city: `Слънчев бряг`,
+        regionLabel: `Южно Черноморие · Инвестиционен`,
+        type: `coast`,
+        sqm: `800–2 000 €/м²`,
+        studio: 30000,
+        twoRoom: 45000,
+        threeRoom: 60000,
+        house: 150000,
+        note: `Най-нисък праг на вход на морето`
+      },
+      {
+        city: `Банско / Велинград`,
+        regionLabel: `Пирин и Родопи · Ски и СПА`,
+        type: `mountain`,
+        sqm: `750–1 400 €/м²`,
+        studio: 32000,
+        twoRoom: 48000,
+        threeRoom: 75000,
+        house: 52000,
+        note: `Селски къщи в региона от 37 000–52 000 €`
+      }
+    ];
+
+    let priceChartInstance = null;
+    let currentChartCat = 'studio';
+
+    function formatEuro(num) {
+      return new Intl.NumberFormat('bg-BG').format(Math.round(num)) + ' €';
+    }
+
+    function renderPriceTable(filterType) {
+      const tbody = document.getElementById('price-table-body');
+      if (!tbody) return;
+      const rows = filterType === 'all'
+        ? PRICE_DATA
+        : PRICE_DATA.filter(d => d.type === filterType);
+
+      tbody.innerHTML = rows.map(row => `
+        <tr>
+          <td>
+            <span class="td-city">${row.city}</span>
+            <span class="td-region">${row.regionLabel}</span>
+          </td>
+          <td>${row.sqm}</td>
+          <td>от ${formatEuro(row.studio)}</td>
+          <td>от ${formatEuro(row.twoRoom)}</td>
+          <td>от ${formatEuro(row.threeRoom)}</td>
+          <td>от ${formatEuro(row.house)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function filterPriceTable(type, btn) {
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      }
+      if (btn) btn.classList.add('active');
+      renderPriceTable(type);
+    }
+
+    function renderPriceChart(cat) {
+      const canvas = document.getElementById('priceChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const labelsMap = {
+        studio: `Стартова цена за студио (€)`,
+        twoRoom: `Стартова цена за двустаен / 1 спалня (€)`,
+        threeRoom: `Стартова цена за тристаен / 2 спални (€)`,
+        house: `Стартова цена за къща / вила (€)`
+      };
+
+      const sorted = [...PRICE_DATA].sort((a, b) => b[cat] - a[cat]);
+      const labels = sorted.map(d => d.city);
+      const values = sorted.map(d => d[cat]);
+      const colors = sorted.map(d => {
+        if (d.type === 'urban') return getToken('--data-1');
+        if (d.type === 'coast') return getToken('--data-2');
+        return getToken('--data-3');
+      });
+
+      if (priceChartInstance) {
+        priceChartInstance.destroy();
+      }
+
+      priceChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: labelsMap[cat],
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 3,
+            barThickness: 18
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ' от ' + formatEuro(ctx.parsed.x);
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: getToken('--outline-variant') },
+              ticks: {
+                color: getToken('--on-surface-variant'),
+                font: { family: getToken('--font-label'), size: 11 },
+                callback: function(v) { return (v / 1000) + ' хил. €'; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: getToken('--on-surface'),
+                font: { family: getToken('--font-body'), size: 12, weight: '600' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setChartCategory(cat, btn) {
+      currentChartCat = cat;
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      }
+      if (btn) btn.classList.add('active');
+      renderPriceChart(cat);
+    }
+
+    // =========================================================================
+    // 2. REGIONAL EXPLORER + D3 VECTOR MAP OF BULGARIA
+    // =========================================================================
+    const REGIONS = [
+      {
+        id: 'sofia',
+        name: `София`,
+        category: `Голям град`,
+        type: `urban`,
+        lat: 42.6977,
+        lon: 23.3219,
+        priceSqm: `1 200 – 3 300 €/м²`,
+        entryPrice: `от 65 000 € (апарт.)`,
+        housePrice: `от 100 000 €`,
+        bestFor: `Целогодишен живот, работа, висока ликвидност`,
+        summary: `Столицата е най-развитата икономически и инфраструктурно зона в страната. Предлага международно летище, университети, болници и стабилен целогодишен пазар на наеми без сезонни колебания.`,
+        caveat: `Най-високите цени в централните квартали; силно търсене в южните райони и предградията около Витоша (напр. Банкя).`
+      },
+      {
+        id: 'burgas',
+        name: `Бургас и Сарафово`,
+        category: `Крайбрежен град`,
+        type: `urban`,
+        lat: 42.5048,
+        lon: 27.4626,
+        priceSqm: `1 800 – 2 000 €/м²`,
+        entryPrice: `от 40 000 – 60 000 €`,
+        housePrice: `от 80 000 €`,
+        bestFor: `Пенсионери, семейства, целогодишно живеене край морето`,
+        summary: `Южноморски център с висок стандарт на живот, международно летище (Сарафово), развит градски транспорт и Морска градина. Жилищата в града са предимно без такса поддръжка, а в Сарафово има нови сгради на 400 м от плажа.`,
+        caveat: `Цените в централните зони и Сарафово са по-високи от тези в съседните летни курорти, но ликвидността е целогодишна.`
+      },
+      {
+        id: 'varna',
+        name: `Варна`,
+        category: `Крайбрежен град`,
+        type: `urban`,
+        lat: 43.2141,
+        lon: 27.9147,
+        priceSqm: `до 3 327 €/м² (център)`,
+        entryPrice: `от 50 000 – 70 000 €`,
+        housePrice: `от 90 000 €`,
+        bestFor: `Градски комфорт, образование, дистанционна работа`,
+        summary: `Морската столица съчетава предимствата на голям метрополис и курорт. Разполага с летище, пристанище, големи търговски вериги и достъп до северните курорти като Златни пясъци, Балчик и Бяла.`,
+        caveat: `Недвижимите имоти във Варненска област традиционно са по-скъпи от аналогичните предложения на Южното Черноморие.`
+      },
+      {
+        id: 'plovdiv',
+        name: `Пловдив`,
+        category: `Голям град`,
+        type: `urban`,
+        lat: 42.1354,
+        lon: 24.7453,
+        priceSqm: `1 100 – 1 800 €/м²`,
+        entryPrice: `от 55 000 €`,
+        housePrice: `от 85 000 €`,
+        bestFor: `Културен живот, мек климат, спокойна градска среда`,
+        summary: `Вторият по важност град в България и силен икономически и културен център. Предлага достъпни цени спрямо София и близост до Родопите и термалните курорти.`,
+        caveat: `По-високи летни температури в равнинната част; за планински климат купувачите често избират близките села като Белащица.`
+      },
+      {
+        id: 'sunnybeach',
+        name: `Слънчев бряг и Несебър`,
+        category: `Южно Черноморие`,
+        type: `coast`,
+        lat: 42.6855,
+        lon: 27.7136,
+        priceSqm: `800 – 2 000 €/м²`,
+        entryPrice: `от 30 000 € (студио)`,
+        housePrice: `от 150 000 €`,
+        bestFor: `Бюджетен вход, сезонен наем, богат избор от комплекси`,
+        summary: `Слънчев бряг е най-големият курортен пазар с широки плажове и най-нисък ценови праг за студиа. Съседният Несебър предлага историческа атмосфера и по-висок престиж за целогодишен живот.`,
+        caveat: `Голям брой комплекси с такса поддръжка (8–15 €/м²); силно изразена сезонност и по-голям спад в броя сделки през 2026 г.`
+      },
+      {
+        id: 'svetivlas',
+        name: `Свети Влас и Кошарица`,
+        category: `Море и подножие`,
+        type: `coast`,
+        lat: 42.7136,
+        lon: 27.7586,
+        priceSqm: `1 100 – 1 900 €/м²`,
+        entryPrice: `от 31 000 – 45 000 €`,
+        housePrice: `от 130 000 – 200 000 €`,
+        bestFor: `Семейства, спокоен морско-планински климат`,
+        summary: `Свети Влас е предпочитан от семейства и пенсионери заради тишината, яхтеното пристанище и комбинацията от морски и планински въздух. Кошарица се намира на 3 км навътре в подножието на Стара планина (~100 м надм. вис.) с ниски такси поддръжка (от ~200 €/год.).`,
+        caveat: `В Кошарица личният автомобил или градският транспорт са по-необходими за ежедневен достъп до плажа и големите магазини.`
+      },
+      {
+        id: 'pomorie',
+        name: `Поморие и Равда`,
+        category: `Южно Черноморие`,
+        type: `coast`,
+        lat: 42.5586,
+        lon: 27.6438,
+        priceSqm: `950 – 1 850 €/м²`,
+        entryPrice: `от 30 000 – 38 000 €`,
+        housePrice: `от 200 000 €`,
+        bestFor: `Целогодишен живот без суета, балнеология`,
+        summary: `Поморие е целогодишен град, известен със соленото езеро и лечебната кал — привлича хора, търсещи здраве и спокойствие на 200 м от морето. Равда е тих курорт между Несебър и Поморие, популярен сред дистанционни работници и семейства.`,
+        caveat: `В старата част на Поморие има жилища без такса поддръжка, но паркирането през лятото е ограничено.`
+      },
+      {
+        id: 'sozopol',
+        name: `Созопол и Черноморец`,
+        category: `Южно Черноморие`,
+        type: `coast`,
+        lat: 42.4173,
+        lon: 27.6962,
+        priceSqm: `1 300 – 2 200 €/м²`,
+        entryPrice: `от 41 000 €`,
+        housePrice: `от 300 000 €`,
+        bestFor: `Качествена курортна среда, архитектура и заливи`,
+        summary: `Созопол е сред най-живописните и престижни локации на юг от Бургас, с по-висок среден ценови клас и утвърдени затворени комплекси с морски панорами.`,
+        caveat: `По-висока входна цена спрямо Слънчев бряг; извън активния сезон част от туристическите обекти затварят.`
+      },
+      {
+        id: 'bansko',
+        name: `Банско и Разлог`,
+        category: `Планински курорт`,
+        type: `mountain`,
+        lat: 41.8383,
+        lon: 23.4885,
+        priceSqm: `750 – 1 400 €/м²`,
+        entryPrice: `от 32 000 €`,
+        housePrice: `от 52 000 € (в района)`,
+        bestFor: `Ски туризъм, дигитални номади, планински отдих`,
+        summary: `Водещият ски курорт в България с до 150 дни снежна покривка по високите писти на Пирин. Силно развита общност от дистанционни работници и ниски разходи за покупка в сравнение с Алпите.`,
+        caveat: `За отдаване под наем решаващо е разстоянието до кабинковия лифт; през зимата разходите за отопление са значително по-високи от морските райони.`
+      },
+      {
+        id: 'velingrad',
+        name: `Велинград и Боровец`,
+        category: `Планина и СПА`,
+        type: `mountain`,
+        lat: 42.0275,
+        lon: 23.9917,
+        priceSqm: `850 – 1 600 €/м²`,
+        entryPrice: `от 45 000 €`,
+        housePrice: `от 80 000 €`,
+        bestFor: `Минерални бани, зимен туризъм близо до София`,
+        summary: `Велинград в Родопите е целогодишна СПА столица с минерални извори и мек планински климат, докато Боровец в Рила е на около час от София и предлага ски и горски къщи (напр. Бели Искър).`,
+        caveat: `Ограничено ново предлагане на масови студиа спрямо Черноморието; необходим е внимателен оглед на хидроизолацията и отоплението.`
+      }
+    ];
+
+    let activeRegionId = 'burgas';
+
+    function selectRegion(id) {
+      activeRegionId = id;
+      const reg = REGIONS.find(r => r.id === id);
+      if (!reg) return;
+
+      // Update detail card
+      const panel = document.getElementById('region-detail-panel');
+      if (panel) {
+        panel.innerHTML = `
+          <div class="region-detail-header">
+            <div>
+              <div class="figure-card-label">${reg.category}</div>
+              <h3 class="region-detail-title">${reg.name}</h3>
+            </div>
+            <span class="tag-chip">${reg.type === 'urban' ? 'Град' : reg.type === 'coast' ? 'Море' : 'Планина'}</span>
+          </div>
+          <div class="region-metrics">
+            <div class="region-metric-box">
+              <div class="rm-label">Цена на кв. м</div>
+              <div class="rm-val">${reg.priceSqm}</div>
+            </div>
+            <div class="region-metric-box">
+              <div class="rm-label">Входно ниво</div>
+              <div class="rm-val">${reg.entryPrice}</div>
+            </div>
+            <div class="region-metric-box">
+              <div class="rm-label">Къщи / Вили</div>
+              <div class="rm-val">${reg.housePrice}</div>
+            </div>
+            <div class="region-metric-box">
+              <div class="rm-label">Подходящ за</div>
+              <div class="rm-val" style="font-family: var(--font-body); font-size: 0.9rem;">${reg.bestFor}</div>
+            </div>
+          </div>
+          <p class="prose" style="margin-bottom: var(--space-sm);">${reg.summary}</p>
+          <div class="aside-box" style="margin-top: var(--space-md); padding: var(--space-sm) var(--space-md);">
+            <strong style="font-size: 0.875rem;">Особености за купувача:</strong>
+            <p class="prose-muted" style="margin: var(--space-xs) 0 0; font-size: 0.875rem;">${reg.caveat}</p>
+          </div>
+        `;
+      }
+
+      // Update chips
+      document.querySelectorAll('.region-chip-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.regionId === id);
+      });
+
+      // Update SVG map markers
+      d3.selectAll('.map-pin-circle')
+        .attr('r', d => d.id === id ? 9 : 6)
+        .attr('stroke-width', d => d.id === id ? 3 : 1.5);
+    }
+
+    function renderRegionChips() {
+      const bar = document.getElementById('region-chips-bar');
+      if (!bar) return;
+      bar.innerHTML = REGIONS.map(r => `
+        <button type="button" class="region-chip-btn ${r.id === activeRegionId ? 'active' : ''}" data-region-id="${r.id}" onclick="selectRegion('${r.id}')">${r.name}</button>
+      `).join('');
+    }
+
+    function initBulgariaMap() {
+      const container = document.getElementById('bulgaria-map');
+      if (!container || typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
+
+      const width = 560;
+      const height = 390;
+
+      const svg = d3.select(container)
+        .append('svg')
+        .attr('viewBox', `0 0 ${width} ${height}`)
+        .attr('width', '100%')
+        .attr('height', '100%')
+        .style('display', 'block')
+        .style('background', getToken('--map-sea'));
+
+      const projection = d3.geoMercator()
+        .center([25.45, 42.72])
+        .scale(4300)
+        .translate([width / 2 - 10, height / 2]);
+
+      const path = d3.geoPath().projection(projection);
+
+      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
+        .then(r => r.json())
+        .then(topo => {
+          const countries = topojson.feature(topo, topo.objects.countries);
+
+          svg.append('g')
+            .selectAll('path')
+            .data(countries.features)
+            .join('path')
+            .attr('d', path)
+            .attr('fill', d => d.properties && d.properties.name === 'Bulgaria'
+              ? getToken('--surface-container-low')
+              : getToken('--map-neighbor'))
+            .attr('stroke', d => d.properties && d.properties.name === 'Bulgaria'
+              ? getToken('--outline')
+              : getToken('--map-border'))
+            .attr('stroke-width', d => d.properties && d.properties.name === 'Bulgaria' ? 1.6 : 0.8);
+
+          // Black Sea label
+          const seaPos = projection([28.55, 42.85]);
+          if (seaPos) {
+            svg.append('text')
+              .attr('x', seaPos[0])
+              .attr('y', seaPos[1])
+              .attr('text-anchor', 'middle')
+              .attr('fill', getToken('--secondary'))
+              .attr('font-family', getToken('--font-label'))
+              .attr('font-size', '11px')
+              .attr('font-weight', '600')
+              .text('ЧЕРНО МОРЕ');
+          }
+
+          // Plot region markers
+          const pins = svg.append('g')
+            .selectAll('g')
+            .data(REGIONS)
+            .join('g')
+            .attr('transform', d => {
+              const coords = projection([d.lon, d.lat]);
+              return `translate(${coords[0]}, ${coords[1]})`;
+            })
+            .style('cursor', 'pointer')
+            .on('click', (event, d) => selectRegion(d.id));
+
+          pins.append('circle')
+            .attr('class', 'map-pin-circle')
+            .attr('r', d => d.id === activeRegionId ? 9 : 6)
+            .attr('fill', d => {
+              if (d.type === 'urban') return getToken('--data-1');
+              if (d.type === 'coast') return getToken('--data-2');
+              return getToken('--data-3');
+            })
+            .attr('stroke', getToken('--on-primary'))
+            .attr('stroke-width', d => d.id === activeRegionId ? 3 : 1.5);
+
+          // Selective clean labels so pins don't overlap on the coast
+          const labelOffsets = {
+            sofia: [-10, -12, 'end'],
+            plovdiv: [0, 18, 'middle'],
+            varna: [-12, -8, 'end'],
+            burgas: [-14, 4, 'end'],
+            sunnybeach: [12, -8, 'start'],
+            svetivlas: [12, -20, 'start'],
+            pomorie: [12, 8, 'start'],
+            sozopol: [12, 14, 'start'],
+            bansko: [-10, 16, 'end'],
+            velingrad: [-8, -12, 'end']
+          };
+
+          pins.append('text')
+            .attr('x', d => (labelOffsets[d.id] || [0, -10, 'middle'])[0])
+            .attr('y', d => (labelOffsets[d.id] || [0, -10, 'middle'])[1])
+            .attr('text-anchor', d => (labelOffsets[d.id] || [0, -10, 'middle'])[2])
+            .attr('fill', getToken('--on-surface'))
+            .attr('font-family', getToken('--font-body'))
+            .attr('font-size', '11px')
+            .attr('font-weight', '600')
+            .text(d => d.name.split(' и ')[0]);
+
+          // Attribution inside SVG corner
+          svg.append('text')
+            .attr('x', 10)
+            .attr('y', height - 10)
+            .attr('fill', getToken('--on-surface-variant'))
+            .attr('font-family', getToken('--font-label'))
+            .attr('font-size', '9.5px')
+            .text('Граници: Natural Earth (обществено достояние)');
+        })
+        .catch(() => {
+          container.innerHTML = `<div style="padding: var(--space-lg); color: var(--on-surface-variant);">Картата не можа да бъде заредена офлайн. Използвайте бутоните по-долу за избор на регион.</div>`;
+        });
+    }
+
+    // =========================================================================
+    // 3. LEGAL 5-STEP PROCESS, COST CALCULATOR & DUE DILIGENCE CHECKLIST
+    // =========================================================================
+    const LEGAL_STEPS = [
+      {
+        num: `01`,
+        title: `Избор на имот и резервационен депозит`,
+        timing: `Ден 1–3`,
+        body: `След избора на имот се подписва резервационно споразумение и се внася депозит за сваляне на обявата от пазара — стандартно между <strong>2 000 € и 3 000 €</strong> по специална банкова сметка. Договорът фиксира цената, сроковете и условията за връщане при установени правни проблеми.`
+      },
+      {
+        num: `02`,
+        title: `Правна проверка и подготовка на документите`,
+        timing: `5 до 30 дни`,
+        body: `Продавачът и адвокатът събират: удостоверение за данъчна оценка от общината, скица от кадастъра, предходния нотариален акт, декларация за семейно положение, удостоверение за липса на тежести (ипотеки, възбрани, съдебни спорове) и потвърждение за липса на задължения за данъци и такса поддръжка. От купувача се изисква единствено валиден паспорт.`
+      },
+      {
+        num: `03`,
+        title: `Предварителен договор и схема на плащане`,
+        timing: `Седмица 2–4`,
+        body: `Подписва се предварителен договор по чл. 19 от ЗЗД. На вторичния пазар обичайно се внася <strong>задатък около 10%</strong> от цената. При покупка в строеж от инвеститор плащането често се разпределя поетапно: напр. 40% при договор, 30% при Акт 14, 20% при Акт 15 и 10% при Акт 16.`
+      },
+      {
+        num: `04`,
+        title: `Нотариален акт и финално плащане`,
+        timing: `2–4 седмици след депозита`,
+        body: `Сделката се изповядва пред местен нотариус по местонахождение на имота. Присъстват продавачът и купувачът (или техен упълномощен представител с нотариално заверено пълномощно при дистанционна сделка). Извършва се пълното плащане по банков път и се плащат местните и нотариалните такси.`
+      },
+      {
+        num: `05`,
+        title: `Вписване в Имотния регистър и данъчна декларация`,
+        timing: `До 7 дни + 2 месеца`,
+        body: `Нотариусът вписва акта в Агенцията по вписванията в рамките на <strong>4 до 7 работни дни</strong> — от този момент собствеността преминава официално към купувача. В срок до <strong>2 месеца</strong> имотът трябва да се декларира в Общинската данъчна служба и да се регистрира в регистър БУЛСТАТ (за чуждестранни лица).`
+      }
+    ];
+
+    function selectLegalStep(index, btn) {
+      const step = LEGAL_STEPS[index];
+      if (!step) return;
+      document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const detail = document.getElementById('legal-step-detail');
+      if (detail) {
+        detail.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <h3 class="tip-title" style="font-size: 1.3rem;">Етап ${step.num}: ${step.title}</h3>
+            <span class="tag-chip">Ориентировъчен срок: ${step.timing}</span>
+          </div>
+          <p class="prose" style="margin: var(--space-xs) 0 0;">${step.body}</p>
+        `;
+      }
+    }
+
+    // Dual-input slider/number sync (dedicated handlers)
+    function syncPriceFromSlider(val) {
+      const numEl = document.getElementById('input-price');
+      if (numEl) numEl.value = val;
+      updateCostCalculator();
+    }
+
+    function syncPriceFromNumber(val) {
+      const sliderEl = document.getElementById('slider-price');
+      const clamped = Math.max(25000, Math.min(400000, Number(val) || 25000));
+      if (sliderEl) sliderEl.value = clamped;
+      updateCostCalculator();
+    }
+
+    function updateCostCalculator() {
+      const priceEl = document.getElementById('input-price');
+      const areaEl = document.getElementById('input-area');
+      const complexEl = document.getElementById('select-complex');
+      const buyerEl = document.getElementById('select-buyer');
+      const outEl = document.getElementById('calc-output');
+      if (!priceEl || !areaEl || !complexEl || !buyerEl || !outEl) return;
+
+      const price = Math.max(0, Number(priceEl.value) || 0);
+      const area = Math.max(0, Number(areaEl.value) || 0);
+      const complexType = complexEl.value;
+      const buyerType = buyerEl.value;
+
+      const municipalTax = price * 0.03; // typical 3% (range 2.5-3.5%)
+      const notaryFee = price * 0.012;   // ~1-1.5%
+      const registryFee = price * 0.001; // 0.1%
+      const adminReg = 300;              // post-sale registration / Bulstat / translations
+      const companyCost = buyerType === 'house_noneu' ? 650 : 0; // ~300 EUR firm + ~350 EUR bank account
+
+      const totalUpfrontExtra = municipalTax + notaryFee + registryFee + adminReg + companyCost;
+      const totalBudget = price + totalUpfrontExtra;
+
+      const feePerSqm = complexType === 'city' ? 0 : complexType === 'low' ? 6 : complexType === 'mid' ? 10 : 14;
+      const annualMaintenance = area * feePerSqm;
+      // Indicative property tax: 0.15%-0.45% of tax valuation (usually ~40-60% of market value)
+      const estAnnualTaxMin = price * 0.45 * 0.0015;
+      const estAnnualTaxMax = price * 0.55 * 0.0045;
+
+      outEl.innerHTML = `
+        <div class="calc-line">
+          <span>Местен данък при придобиване (~3%)</span>
+          <span class="calc-line-val">${formatEuro(municipalTax)}</span>
+        </div>
+        <div class="calc-line">
+          <span>Нотариални такси (~1,2%)</span>
+          <span class="calc-line-val">${formatEuro(notaryFee)}</span>
+        </div>
+        <div class="calc-line">
+          <span>Вписване (0,1%) и административна регистрация</span>
+          <span class="calc-line-val">${formatEuro(registryFee + adminReg)}</span>
+        </div>
+        ${companyCost > 0 ? `
+        <div class="calc-line">
+          <span>Регистрация на фирма (ООД/ЕООД) и фирмена сметка за земя</span>
+          <span class="calc-line-val">${formatEuro(companyCost)}</span>
+        </div>` : ''}
+        <div class="calc-line" style="font-weight: 700; padding-top: var(--space-sm);">
+          <span>Общо държавни/нотариални разходи по сделката</span>
+          <span class="calc-line-val" style="color: var(--secondary);">${formatEuro(totalUpfrontExtra)} (${price > 0 ? ((totalUpfrontExtra / price) * 100).toFixed(1) : '0'}%)</span>
+        </div>
+        <div class="calc-line" style="font-weight: 700;">
+          <span>Необходим общ бюджет (цена + такси)</span>
+          <span class="calc-line-val">${formatEuro(totalBudget)}</span>
+        </div>
+        <div class="calc-line" style="margin-top: var(--space-xs);">
+          <span>Годишна такса поддръжка (${feePerSqm} €/м² × ${area} м²)</span>
+          <span class="calc-line-val">${formatEuro(annualMaintenance)} / год.</span>
+        </div>
+        <div class="calc-line">
+          <span>Ориентировъчен годишен данък сгради (0,15%–0,45% от дан. оценка)</span>
+          <span class="calc-line-val">${formatEuro(estAnnualTaxMin)} – ${formatEuro(estAnnualTaxMax)} / год.</span>
+        </div>
+      `;
+    }
+
+    const CHECKLIST_ITEMS = [
+      { id: 'c1', text: `Проверка на собствеността: актуален нотариален акт и справка в Имотния регистър.` },
+      { id: 'c2', text: `Липса на тежести: удостоверение за липса на ипотеки, възбрани и висящи съдебни дела.` },
+      { id: 'c3', text: `Акт 16: официално разрешение за ползване на сградата (или проверка на етап Акт 14/15 при строеж).` },
+      { id: 'c4', text: `Липса на дългове: проверка за неплатени сметки за ток, вода, смет и такса поддръжка.` },
+      { id: 'c5', text: `Статут и ток: потвърждение за статут „апартамент“ и отделна партида за битов ток.` },
+      { id: 'c6', text: `Независим адвокат: проверка на всички договори и пълномощни преди внасяне на задатък.` }
+    ];
+
+    function renderChecklist() {
+      const listEl = document.getElementById('due-diligence-list');
+      if (!listEl) return;
+      listEl.innerHTML = CHECKLIST_ITEMS.map(item => `
+        <li>
+          <label class="checklist-item" for="${item.id}">
+            <input type="checkbox" id="${item.id}" onchange="updateChecklistProgress()">
+            <span class="checklist-text">${item.text}</span>
+          </label>
+        </li>
+      `).join('');
+      updateChecklistProgress();
+    }
+
+    function updateChecklistProgress() {
+      const checkboxes = document.querySelectorAll('#due-diligence-list input[type="checkbox"]');
+      let checkedCount = 0;
+      checkboxes.forEach(cb => {
+        const parent = cb.closest('.checklist-item');
+        if (cb.checked) {
+          checkedCount++;
+          if (parent) parent.classList.add('checked');
+        } else {
+          if (parent) parent.classList.remove('checked');
+        }
+      });
+      const counter = document.getElementById('checklist-counter');
+      const bar = document.getElementById('checklist-progress');
+      if (counter) counter.textContent = `${checkedCount} / ${CHECKLIST_ITEMS.length}`;
+      if (bar) bar.style.width = `${(checkedCount / CHECKLIST_ITEMS.length) * 100}%`;
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+    function initReveals() {
+      const targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(t => t.classList.add('visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach(t => observer.observe(t));
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderPriceTable('all');
+      renderPriceChart(currentChartCat);
+      renderRegionChips();
+      selectRegion(activeRegionId);
+      initBulgariaMap();
+      selectLegalStep(0, document.querySelector('.step-btn'));
+      updateCostCalculator();
+      renderChecklist();
+      initReveals();
+    });
+  </script>
+</body>
+</html>
